@@ -152,6 +152,7 @@
             checkUrlParameter() {
                 const urlParams = new URLSearchParams(window.location.search);
                 const filePath = urlParams.get('file');
+                const gameId = urlParams.get('game_id');
                 const autoplay = urlParams.get('autoplay');
                 const backUrl = urlParams.get('back');
 
@@ -161,6 +162,10 @@
 
                 if (filePath) {
                     this.handleUrlLoad(filePath, autoplay === '1'); // Pass autoplay flag
+                }
+
+                if (gameId) {
+                    this.handleLoadById(gameId, autoplay === '1'); // Pass autoplay flag
                 }
             }
 
@@ -192,6 +197,28 @@
 
                 try {
                     const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const arrayBuffer = await response.arrayBuffer();
+                    await this.processGameData(arrayBuffer);
+                } catch (error) {
+                    console.error('Error loading from URL:', error);
+                    this.showError('Failed to load from URL: ' + error.message);
+                    this.showLoading(false);
+                }
+            }
+
+            async handleLoadById(game_id, autoplay = false) {
+                // Store autoplay flag for later use
+                this.autoplayEnabled = autoplay;
+
+                this.showLoading(true);
+                this.hideError();
+
+                try {
+                    const response = await fetch(`https://api.codetabs.com/v1/proxy?quest=https://proboj.ksp.sk/uploads/matches/8/${game_id}/observer.gz`);
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
                     }
