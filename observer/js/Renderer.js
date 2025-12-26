@@ -8,9 +8,9 @@ class Renderer {
         this.dataManager = dataManager;
         this.showGrid = false;
         this.stars = [];
-        this.snowParticles = [];
+        // this.snowParticles = [];
         this.generateStars();
-        this.generateSnowParticles();
+        // this.generateSnowParticles();
     }
 
     generateStars() {
@@ -106,8 +106,8 @@ class Renderer {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
         // Update and render snow particles
-        this.updateSnowParticles();
-        this.renderSnow();
+        // this.updateSnowParticles();
+        // this.renderSnow();
 
         // Stars disabled for now
         // this.renderStars();
@@ -456,25 +456,12 @@ class Renderer {
         this.ctx.closePath();
         this.ctx.fill();
 
-        // Christmas wreath instead of crown
-        this.ctx.strokeStyle = '#228b22';
-        this.ctx.lineWidth = 4;
+        // Crown/halo indicator
+        this.ctx.strokeStyle = '#ffdd00';
+        this.ctx.lineWidth = 3;
         this.ctx.beginPath();
         this.ctx.arc(0, 0, size * 1.2, 0, Math.PI * 2);
         this.ctx.stroke();
-
-        // Add berries to wreath
-        const berryPositions = [0, Math.PI * 0.33, Math.PI * 0.67, Math.PI];
-        this.ctx.fillStyle = '#c41e3a';
-        berryPositions.forEach(angle => {
-            const x = Math.cos(angle) * size * 1.2;
-            const y = Math.sin(angle) * size * 1.2;
-            this.ctx.beginPath();
-            this.ctx.arc(x, y, 3, 0, Math.PI * 2);
-            this.ctx.fill();
-        });
-
-        // Note: Santa hat is now drawn in renderShips method to ensure proper positioning
     }
 
     drawSuckerShip(size) {
