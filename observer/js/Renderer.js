@@ -386,21 +386,21 @@ class Renderer {
             this.ctx.restore();
 
             // Draw Santa hat on all ships (properly scaled and positioned)
-            if (!isDestroyed) {
-                let hatSize, hatY;
+            // if (!isDestroyed) {
+            //     let hatSize, hatY;
 
-                if (isMothership) {
-                    // Large hat for mothership
-                    hatSize = size * 1.2;  // Much larger for mothership
-                    hatY = pos.y - size * 3.5;  // Position well above the large mothership
-                } else {
-                    // Medium-sized hat for regular ships
-                    hatSize = size * 0.6;  // Larger than before for better visibility
-                    hatY = pos.y - size * 1.8;  // Position above the ship triangle
-                }
+            //     if (isMothership) {
+            //         // Large hat for mothership
+            //         hatSize = size * 1.2;  // Much larger for mothership
+            //         hatY = pos.y - size * 3.5;  // Position well above the large mothership
+            //     } else {
+            //         // Medium-sized hat for regular ships
+            //         hatSize = size * 0.6;  // Larger than before for better visibility
+            //         hatY = pos.y - size * 1.8;  // Position above the ship triangle
+            //     }
 
-                this.drawSantaHat(pos.x, hatY, hatSize);
-            }
+            //     this.drawSantaHat(pos.x, hatY, hatSize);
+            // }
 
             // Draw player number
             this.ctx.fillStyle = isDestroyed ? '#aaaaaa' : '#ffffff';
